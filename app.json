@@ -651,6 +651,9 @@
         "title": {
           "en": "The temperature on sensor 1 changed"
         },
+        "titleFormatted": {
+          "en": "The temperature on sensor 1 of [[device]] changed"
+        },
         "tokens": [
           {
             "name": "measure_temperature.sensor1",
@@ -665,7 +668,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=tempsensorpro|tempsensorac"
+            "filter": "capabilities=measure_temperature.sensor1"
           }
         ]
       },
@@ -673,6 +676,9 @@
         "id": "measure_temperature.sensor2_changed",
         "title": {
           "en": "The temperature on sensor 2 changed"
+        },
+        "titleFormatted": {
+          "en": "The temperature on sensor 2 of [[device]] changed"
         },
         "tokens": [
           {
@@ -688,7 +694,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=tempsensorpro|tempsensorac"
+            "filter": "capabilities=measure_temperature.sensor2"
           }
         ]
       },
@@ -696,6 +702,9 @@
         "id": "measure_temperature.sensor3_changed",
         "title": {
           "en": "The temperature on sensor 3 changed"
+        },
+        "titleFormatted": {
+          "en": "The temperature on sensor 3 of [[device]] changed"
         },
         "tokens": [
           {
@@ -711,7 +720,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=tempsensorpro|tempsensorac"
+            "filter": "capabilities=measure_temperature.sensor3"
           }
         ]
       },
@@ -719,6 +728,9 @@
         "id": "measure_temperature.sensor4_changed",
         "title": {
           "en": "The temperature on sensor 4 changed"
+        },
+        "titleFormatted": {
+          "en": "The temperature on sensor 4 of [[device]] changed"
         },
         "tokens": [
           {
@@ -734,7 +746,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=tempsensorpro|tempsensorac"
+            "filter": "capabilities=measure_temperature.sensor4"
           }
         ]
       },
@@ -1028,6 +1040,203 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=windsensorpro"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "measure_temperature.sensor1_isgreater",
+        "title": {
+          "en": "Temperature on sensor 1 !{{is|is not}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Temperature on sensor 1 of [[device]] !{{is|is not}} greater than [[value]] °C"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=measure_temperature.sensor1"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": -55,
+            "max": 125,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C"
+            }
+          }
+        ]
+      },
+      {
+        "id": "measure_temperature.sensor2_isgreater",
+        "title": {
+          "en": "Temperature on sensor 2 !{{is|is not}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Temperature on sensor 2 of [[device]] !{{is|is not}} greater than [[value]] °C"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=measure_temperature.sensor2"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": -55,
+            "max": 125,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C"
+            }
+          }
+        ]
+      },
+      {
+        "id": "measure_temperature.sensor3_isgreater",
+        "title": {
+          "en": "Temperature on sensor 3 !{{is|is not}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Temperature on sensor 3 of [[device]] !{{is|is not}} greater than [[value]] °C"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=measure_temperature.sensor3"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": -55,
+            "max": 125,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C"
+            }
+          }
+        ]
+      },
+      {
+        "id": "measure_temperature.sensor4_isgreater",
+        "title": {
+          "en": "Temperature on sensor 4 !{{is|is not}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Temperature on sensor 4 of [[device]] !{{is|is not}} greater than [[value]] °C"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=measure_temperature.sensor4"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": -55,
+            "max": 125,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C"
+            }
+          }
+        ]
+      },
+      {
+        "id": "onoff.relay1_turnedonoff",
+        "title": {
+          "en": "Is relay 1 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxd"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relay2_turnedonoff",
+        "title": {
+          "en": "Is relay 2 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxd"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydin1_turnedonoff",
+        "title": {
+          "en": "Is relay 1 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydin2_turnedonoff",
+        "title": {
+          "en": "Is relay 2 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaypro1_turnedonoff",
+        "title": {
+          "en": "Is relay 1 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaypro2_turnedonoff",
+        "title": {
+          "en": "Is relay 2 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaypro3_turnedonoff",
+        "title": {
+          "en": "Is relay 3 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxtpro"
           }
         ]
       }
@@ -1693,99 +1902,6 @@
             "max": 1,
             "step": 0.01,
             "placeholder": "Cold white channel"
-          }
-        ]
-      }
-    ],
-    "conditions": [
-      {
-        "id": "onoff.relay1_turnedonoff",
-        "title": {
-          "en": "Is relay 1 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxd"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relay2_turnedonoff",
-        "title": {
-          "en": "Is relay 2 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxd"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relaydin1_turnedonoff",
-        "title": {
-          "en": "Is relay 1 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxddin"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relaydin2_turnedonoff",
-        "title": {
-          "en": "Is relay 2 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxddin"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relaypro1_turnedonoff",
-        "title": {
-          "en": "Is relay 1 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxtpro"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relaypro2_turnedonoff",
-        "title": {
-          "en": "Is relay 2 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxtpro"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relaypro3_turnedonoff",
-        "title": {
-          "en": "Is relay 3 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxtpro"
           }
         ]
       }

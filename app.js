@@ -56,6 +56,17 @@ class BleBoxApp extends Homey.App {
 		   await args.device.changeEffectTo(args.effID);
 		   });
 
+		// Universal temperature condition cards for multi-sensor devices
+		// (tempSensorPro / tempSensorAC / tempSensorDIN). Homey does not
+		// auto-generate condition cards for sub-capabilities, so wire them here.
+		for (let i = 1; i <= 4; i++) {
+			this.homey.flow.getConditionCard(`measure_temperature.sensor${i}_isgreater`)
+				.registerRunListener(async ( args, state ) => {
+					const value = args.device.getCapabilityValue(`measure_temperature.sensor${i}`);
+					return typeof value === 'number' && value > args.value;
+				});
+		}
+
 		this.log('BleBox App is running...');
 	}
 
