@@ -67,6 +67,34 @@ class BleBoxApp extends Homey.App {
 				});
 		}
 
+		// dacBoxD flow cards. The driver uses sub-capabilities
+		// (onoff.channelN / dim.channelN), for which Homey auto-generates no
+		// flow cards, so the full on/off/dim set is wired manually per channel.
+		// The channel dropdown arg carries the channel index ('0' or '1').
+		this.homey.flow.getActionCard('dacboxd_turn_on')
+			.registerRunListener(async ( args, state ) => {
+				await args.device.flowSetChannelOnOff(parseInt(args.channel, 10), true);
+			});
+		this.homey.flow.getActionCard('dacboxd_turn_off')
+			.registerRunListener(async ( args, state ) => {
+				await args.device.flowSetChannelOnOff(parseInt(args.channel, 10), false);
+			});
+		this.homey.flow.getActionCard('dacboxd_set_dim')
+			.registerRunListener(async ( args, state ) => {
+				await args.device.flowSetChannelDim(parseInt(args.channel, 10), args.brightness);
+			});
+		this.homey.flow.getConditionCard('dacboxd_is_on')
+			.registerRunListener(async ( args, state ) => {
+				const cap = args.channel === '0' ? 'onoff.channel1' : 'onoff.channel2';
+				return args.device.getCapabilityValue(cap) === true;
+			});
+		// Device triggers fire from the device poll loop with state.channel;
+		// the run listener keeps only the flow whose selected channel matches.
+		for (const id of ['dacboxd_turned_on', 'dacboxd_turned_off', 'dacboxd_dim_changed']) {
+			this.homey.flow.getDeviceTriggerCard(id)
+				.registerRunListener(async ( args, state ) => args.channel === state.channel);
+		}
+
 		this.log('BleBox App is running...');
 	}
 

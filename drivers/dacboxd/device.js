@@ -27,29 +27,60 @@ class dacBoxDDevice extends BleBoxDevice {
       .then(async (result) => {
         const hex = result.rgbw.desiredColor;
         // 2 channels, 2 hex chars each: AABB
-        const level1 = Math.round((parseInt(hex.substring(0, 2), 16) / 255) * 100) / 100;
-        const level2 = Math.round((parseInt(hex.substring(2, 4), 16) / 255) * 100) / 100;
+        const levels = [
+          Math.round((parseInt(hex.substring(0, 2), 16) / 255) * 100) / 100,
+          Math.round((parseInt(hex.substring(2, 4), 16) / 255) * 100) / 100,
+        ];
 
-        if (level1 > 0) this.previousDimLevel1 = level1;
-        if (level2 > 0) this.previousDimLevel2 = level2;
+        if (levels[0] > 0) this.previousDimLevel1 = levels[0];
+        if (levels[1] > 0) this.previousDimLevel2 = levels[1];
 
-        if (level1 !== this.getCapabilityValue('dim.channel1')) {
-          await this.setCapabilityValue('dim.channel1', level1).catch((err) => this.log(err));
-        }
-        if (level2 !== this.getCapabilityValue('dim.channel2')) {
-          await this.setCapabilityValue('dim.channel2', level2).catch((err) => this.log(err));
-        }
+        for (let channel = 0; channel < 2; channel++) {
+          const level = levels[channel];
+          const on = level > 0;
+          const dimCap = channel === 0 ? 'dim.channel1' : 'dim.channel2';
+          const onCap = channel === 0 ? 'onoff.channel1' : 'onoff.channel2';
 
-        const on1 = level1 > 0;
-        const on2 = level2 > 0;
-        if (on1 !== this.getCapabilityValue('onoff.channel1')) {
-          await this.setCapabilityValue('onoff.channel1', on1).catch((err) => this.log(err));
-        }
-        if (on2 !== this.getCapabilityValue('onoff.channel2')) {
-          await this.setCapabilityValue('onoff.channel2', on2).catch((err) => this.log(err));
+          const prevLevel = this.getCapabilityValue(dimCap);
+          const prevOn = this.getCapabilityValue(onCap);
+
+          if (level !== prevLevel) {
+            await this.setCapabilityValue(dimCap, level).catch((err) => this.log(err));
+            if (typeof prevLevel === 'number') await this._fireDimTrigger(channel, level);
+          }
+          if (on !== prevOn) {
+            await this.setCapabilityValue(onCap, on).catch((err) => this.log(err));
+            if (typeof prevOn === 'boolean') await this._fireOnOffTrigger(channel, on);
+          }
         }
       })
       .catch((error) => this.log(error));
+  }
+
+  // Flow action entry points. triggerCapabilityListener updates the capability
+  // value (UI stays in sync) and invokes the registered listener that pushes
+  // the new state to the device.
+  async flowSetChannelOnOff(channel, value) {
+    const cap = channel === 0 ? 'onoff.channel1' : 'onoff.channel2';
+    await this.triggerCapabilityListener(cap, value);
+  }
+
+  async flowSetChannelDim(channel, value) {
+    const cap = channel === 0 ? 'dim.channel1' : 'dim.channel2';
+    await this.triggerCapabilityListener(cap, value);
+  }
+
+  async _fireOnOffTrigger(channel, isOn) {
+    const cardId = isOn ? 'dacboxd_turned_on' : 'dacboxd_turned_off';
+    await this.homey.flow.getDeviceTriggerCard(cardId)
+      .trigger(this, {}, { channel: String(channel) })
+      .catch((err) => this.log(err));
+  }
+
+  async _fireDimTrigger(channel, level) {
+    await this.homey.flow.getDeviceTriggerCard('dacboxd_dim_changed')
+      .trigger(this, { brightness: level }, { channel: String(channel) })
+      .catch((err) => this.log(err));
   }
 
   async setChannelOnOff(channel, value) {

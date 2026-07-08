@@ -325,5 +325,8 @@
   },
   "4.1.8": {
     "en": "Bugfixes"
+  },
+  "4.1.9": {
+    "en": "tempsensor* bugfixes"
   }
 }
