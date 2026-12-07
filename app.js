@@ -95,6 +95,24 @@ class BleBoxApp extends Homey.App {
 				.registerRunListener(async ( args, state ) => args.channel === state.channel);
 		}
 
+		// inputSensor family (inputSensorD / inputSensorQ) flow cards. Inputs are
+		// sub-capabilities (alarm_generic.inputN) with no auto-generated cards.
+		// The input arg is an autocomplete listing the device's inputs under
+		// their wBox names; its id is the input number ('1'..'4').
+		const inputAutocomplete = async ( query, args ) => {
+			const q = (query || '').toLowerCase();
+			return args.device.getInputList()
+				.filter((input) => input.name.toLowerCase().includes(q));
+		};
+		this.homey.flow.getConditionCard('inputsensor_input_is_active')
+			.registerRunListener(async ( args, state ) => args.device.isInputActive(args.input.id))
+			.registerArgumentAutocompleteListener('input', inputAutocomplete);
+		for (const id of ['inputsensor_input_activated', 'inputsensor_input_deactivated', 'inputsensor_input_changed']) {
+			this.homey.flow.getDeviceTriggerCard(id)
+				.registerRunListener(async ( args, state ) => args.input.id === state.input)
+				.registerArgumentAutocompleteListener('input', inputAutocomplete);
+		}
+
 		this.log('BleBox App is running...');
 	}
 

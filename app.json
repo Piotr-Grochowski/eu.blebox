@@ -759,6 +759,122 @@
         ]
       },
       {
+        "id": "inputsensor_input_activated",
+        "title": {
+          "en": "Input became active"
+        },
+        "titleFormatted": {
+          "en": "[[input]] of [[device]] became active"
+        },
+        "tokens": [
+          {
+            "name": "input_name",
+            "type": "string",
+            "title": {
+              "en": "Input name"
+            },
+            "example": "Input 1"
+          }
+        ],
+        "args": [
+          {
+            "name": "input",
+            "type": "autocomplete",
+            "title": {
+              "en": "Input"
+            },
+            "placeholder": {
+              "en": "Input"
+            }
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=alarm_generic.input1"
+          }
+        ]
+      },
+      {
+        "id": "inputsensor_input_changed",
+        "title": {
+          "en": "Input state changed"
+        },
+        "titleFormatted": {
+          "en": "State of [[input]] of [[device]] changed"
+        },
+        "tokens": [
+          {
+            "name": "input_name",
+            "type": "string",
+            "title": {
+              "en": "Input name"
+            },
+            "example": "Input 1"
+          },
+          {
+            "name": "active",
+            "type": "boolean",
+            "title": {
+              "en": "Active"
+            },
+            "example": true
+          }
+        ],
+        "args": [
+          {
+            "name": "input",
+            "type": "autocomplete",
+            "title": {
+              "en": "Input"
+            },
+            "placeholder": {
+              "en": "Input"
+            }
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=alarm_generic.input1"
+          }
+        ]
+      },
+      {
+        "id": "inputsensor_input_deactivated",
+        "title": {
+          "en": "Input became inactive"
+        },
+        "titleFormatted": {
+          "en": "[[input]] of [[device]] became inactive"
+        },
+        "tokens": [
+          {
+            "name": "input_name",
+            "type": "string",
+            "title": {
+              "en": "Input name"
+            },
+            "example": "Input 1"
+          }
+        ],
+        "args": [
+          {
+            "name": "input",
+            "type": "autocomplete",
+            "title": {
+              "en": "Input"
+            },
+            "placeholder": {
+              "en": "Input"
+            }
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=alarm_generic.input1"
+          }
+        ]
+      },
+      {
         "id": "measure_temperature.sensor1_changed",
         "title": {
           "en": "The temperature on sensor 1 changed"
@@ -1188,6 +1304,32 @@
             "name": "device",
             "type": "device",
             "filter": "driver_id=dacboxd"
+          }
+        ]
+      },
+      {
+        "id": "inputsensor_input_is_active",
+        "title": {
+          "en": "Input !{{is|isn't}} active"
+        },
+        "titleFormatted": {
+          "en": "[[input]] of [[device]] !{{is|isn't}} active"
+        },
+        "args": [
+          {
+            "name": "input",
+            "type": "autocomplete",
+            "title": {
+              "en": "Input"
+            },
+            "placeholder": {
+              "en": "Input"
+            }
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=alarm_generic.input1"
           }
         ]
       },
@@ -5169,6 +5311,318 @@
         }
       ],
       "id": "humiditysensor",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "inputSensorD"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "alarm_generic.input1",
+        "alarm_generic.input2"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic.input1": {
+          "title": {
+            "en": "Input 1"
+          }
+        },
+        "alarm_generic.input2": {
+          "title": {
+            "en": "Input 2"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/inputsensord/assets/images/small.png",
+        "large": "/drivers/inputsensord/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageConstant": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "inputsensord",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "inputSensorQ"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "alarm_generic.input1",
+        "alarm_generic.input2",
+        "alarm_generic.input3",
+        "alarm_generic.input4"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic.input1": {
+          "title": {
+            "en": "Input 1"
+          }
+        },
+        "alarm_generic.input2": {
+          "title": {
+            "en": "Input 2"
+          }
+        },
+        "alarm_generic.input3": {
+          "title": {
+            "en": "Input 3"
+          }
+        },
+        "alarm_generic.input4": {
+          "title": {
+            "en": "Input 4"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/inputsensorq/assets/images/small.png",
+        "large": "/drivers/inputsensorq/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageConstant": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "inputsensorq",
       "settings": [
         {
           "type": "group",
