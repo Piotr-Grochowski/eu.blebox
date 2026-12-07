@@ -113,6 +113,15 @@ class BleBoxApp extends Homey.App {
 				.registerArgumentAutocompleteListener('input', inputAutocomplete);
 		}
 
+		// openSensor open_status cards (defined in the capability's $flow).
+		// Homey fires open_status_changed itself on setCapabilityValue; the run
+		// listener keeps flows whose selected state matches (or 'any').
+		this.homey.flow.getDeviceTriggerCard('open_status_changed')
+			.registerRunListener(async ( args, state ) => args.open_status === 'any'
+				|| args.device.getCapabilityValue('open_status') === args.open_status);
+		this.homey.flow.getConditionCard('open_status_is')
+			.registerRunListener(async ( args, state ) => args.device.getCapabilityValue('open_status') === args.open_status);
+
 		this.log('BleBox App is running...');
 	}
 
