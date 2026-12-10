@@ -1398,6 +1398,75 @@
         ]
       },
       {
+        "id": "measure_fill_level_changed",
+        "title": {
+          "en": "Fill level changed"
+        },
+        "tokens": [
+          {
+            "name": "measure_fill_level",
+            "type": "number",
+            "title": {
+              "en": "Fill level (%)"
+            },
+            "example": 50
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          }
+        ]
+      },
+      {
+        "id": "measure_liquid_height_changed",
+        "title": {
+          "en": "Liquid height changed"
+        },
+        "tokens": [
+          {
+            "name": "measure_liquid_height",
+            "type": "number",
+            "title": {
+              "en": "Liquid height (cm)"
+            },
+            "example": 120
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          }
+        ]
+      },
+      {
+        "id": "measure_volume_changed",
+        "title": {
+          "en": "Volume changed"
+        },
+        "tokens": [
+          {
+            "name": "measure_volume",
+            "type": "number",
+            "title": {
+              "en": "Volume (L)"
+            },
+            "example": 3000
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          }
+        ]
+      },
+      {
         "id": "measure_wind_strength.avg1_changed",
         "title": {
           "en": "The average wind strength changed"
@@ -1857,6 +1926,79 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "measure_fill_level_greater",
+        "title": {
+          "en": "Fill level !{{is|isn't}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Fill level !{{is|isn't}} greater than [[value]] %"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "placeholder": {
+              "en": "%"
+            },
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "id": "measure_liquid_height_greater",
+        "title": {
+          "en": "Liquid height !{{is|isn't}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Liquid height !{{is|isn't}} greater than [[value]] cm"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "placeholder": {
+              "en": "cm"
+            },
+            "min": 0
+          }
+        ]
+      },
+      {
+        "id": "measure_volume_greater",
+        "title": {
+          "en": "Volume !{{is|isn't}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Volume !{{is|isn't}} greater than [[value]] L"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "placeholder": {
+              "en": "L"
+            },
+            "min": 0
           }
         ]
       }
@@ -9206,6 +9348,146 @@
     },
     {
       "name": {
+        "en": "tankSensor PRO"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_fill_level",
+        "measure_liquid_height",
+        "measure_volume"
+      ],
+      "capabilitiesOptions": {},
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/tanksensorpro/assets/images/small.png",
+        "large": "/drivers/tanksensorpro/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageConstant": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "tanksensorpro",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
         "en": "tempSensor"
       },
       "class": "sensor",
@@ -12579,6 +12861,22 @@
       "setable": false,
       "uiComponent": "sensor"
     },
+    "measure_fill_level": {
+      "type": "number",
+      "title": {
+        "en": "Fill level"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "min": 0,
+      "max": 100
+    },
     "measure_heat_index": {
       "type": "number",
       "title": {
@@ -12598,6 +12896,20 @@
       "setable": false,
       "uiComponent": "sensor"
     },
+    "measure_liquid_height": {
+      "type": "number",
+      "title": {
+        "en": "Liquid height"
+      },
+      "units": {
+        "en": "cm"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true
+    },
     "measure_reactive_power": {
       "type": "number",
       "title": {
@@ -12610,6 +12922,20 @@
         "en": "var"
       },
       "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true
+    },
+    "measure_volume": {
+      "type": "number",
+      "title": {
+        "en": "Volume"
+      },
+      "units": {
+        "en": "L"
+      },
+      "decimals": 1,
       "getable": true,
       "setable": false,
       "uiComponent": "sensor",

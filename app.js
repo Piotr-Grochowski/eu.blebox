@@ -132,6 +132,13 @@ class BleBoxApp extends Homey.App {
 		this.homey.flow.getConditionCard('co2_level_at_least')
 			.registerRunListener(async ( args, state ) => args.device.isCo2LevelAtLeast(args.co2_level));
 
+		// tankSensor PRO conditions (drivers/tanksensorpro/driver.flow.compose.json).
+		// The measure_<x>_changed triggers are fired by Homey itself.
+		for (const cap of ['measure_fill_level', 'measure_liquid_height', 'measure_volume']) {
+			this.homey.flow.getConditionCard(`${cap}_greater`)
+				.registerRunListener(async ( args, state ) => args.device.isGreaterThan(cap, args.value));
+		}
+
 		this.log('BleBox App is running...');
 	}
 
