@@ -995,6 +995,88 @@
         ]
       },
       {
+        "id": "co2_level_changed",
+        "title": {
+          "en": "Ventilation level changed to"
+        },
+        "titleFormatted": {
+          "en": "Ventilation level changed to [[co2_level]]"
+        },
+        "tokens": [
+          {
+            "name": "co2_level",
+            "type": "string",
+            "title": {
+              "en": "Ventilation level"
+            },
+            "example": {
+              "en": "good"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=co2sensor"
+          },
+          {
+            "name": "co2_level",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any level"
+                }
+              },
+              {
+                "id": "excellent",
+                "title": {
+                  "en": "Excellent (< 450 ppm)"
+                }
+              },
+              {
+                "id": "good",
+                "title": {
+                  "en": "Good (450–949 ppm)"
+                }
+              },
+              {
+                "id": "acceptable",
+                "title": {
+                  "en": "Acceptable (950–1199 ppm)"
+                }
+              },
+              {
+                "id": "moderate",
+                "title": {
+                  "en": "Moderate (1200–1749 ppm)"
+                }
+              },
+              {
+                "id": "poor",
+                "title": {
+                  "en": "Poor (1750–2499 ppm)"
+                }
+              },
+              {
+                "id": "insufficient",
+                "title": {
+                  "en": "Insufficient (2500–4999 ppm)"
+                }
+              },
+              {
+                "id": "critical",
+                "title": {
+                  "en": "Critical (≥ 5000 ppm)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "measure_absolute_humidity_changed",
         "title": {
           "en": "The absolute humidity changed"
@@ -1504,6 +1586,134 @@
             "placeholder": {
               "en": "°C"
             }
+          }
+        ]
+      },
+      {
+        "id": "co2_level_is",
+        "title": {
+          "en": "Ventilation level !{{is|isn't}}"
+        },
+        "titleFormatted": {
+          "en": "Ventilation level !{{is|isn't}} [[co2_level]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=co2sensor"
+          },
+          {
+            "name": "co2_level",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "excellent",
+                "title": {
+                  "en": "Excellent (< 450 ppm)"
+                }
+              },
+              {
+                "id": "good",
+                "title": {
+                  "en": "Good (450–949 ppm)"
+                }
+              },
+              {
+                "id": "acceptable",
+                "title": {
+                  "en": "Acceptable (950–1199 ppm)"
+                }
+              },
+              {
+                "id": "moderate",
+                "title": {
+                  "en": "Moderate (1200–1749 ppm)"
+                }
+              },
+              {
+                "id": "poor",
+                "title": {
+                  "en": "Poor (1750–2499 ppm)"
+                }
+              },
+              {
+                "id": "insufficient",
+                "title": {
+                  "en": "Insufficient (2500–4999 ppm)"
+                }
+              },
+              {
+                "id": "critical",
+                "title": {
+                  "en": "Critical (≥ 5000 ppm)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "co2_level_at_least",
+        "title": {
+          "en": "Ventilation level !{{is|isn't}} equal to or worse than"
+        },
+        "titleFormatted": {
+          "en": "Ventilation level !{{is|isn't}} equal to or worse than [[co2_level]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=co2sensor"
+          },
+          {
+            "name": "co2_level",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "excellent",
+                "title": {
+                  "en": "Excellent (< 450 ppm)"
+                }
+              },
+              {
+                "id": "good",
+                "title": {
+                  "en": "Good (450–949 ppm)"
+                }
+              },
+              {
+                "id": "acceptable",
+                "title": {
+                  "en": "Acceptable (950–1199 ppm)"
+                }
+              },
+              {
+                "id": "moderate",
+                "title": {
+                  "en": "Moderate (1200–1749 ppm)"
+                }
+              },
+              {
+                "id": "poor",
+                "title": {
+                  "en": "Poor (1750–2499 ppm)"
+                }
+              },
+              {
+                "id": "insufficient",
+                "title": {
+                  "en": "Insufficient (2500–4999 ppm)"
+                }
+              },
+              {
+                "id": "critical",
+                "title": {
+                  "en": "Critical (≥ 5000 ppm)"
+                }
+              }
+            ]
           }
         ]
       },
@@ -2777,6 +2987,145 @@
               "attr": {
                 "min": 60000,
                 "max": 360000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "co2Sensor"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_co2",
+        "co2_level"
+      ],
+      "capabilitiesOptions": {},
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/co2sensor/assets/images/small.png",
+        "large": "/drivers/co2sensor/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageConstant": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "co2sensor",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
               }
             },
             {
@@ -11797,6 +12146,63 @@
     }
   ],
   "capabilities": {
+    "co2_level": {
+      "type": "enum",
+      "title": {
+        "en": "Ventilation level"
+      },
+      "desc": {
+        "en": "Ventilation efficiency level derived by the sensor from the CO₂ concentration"
+      },
+      "values": [
+        {
+          "id": "excellent",
+          "title": {
+            "en": "Excellent"
+          }
+        },
+        {
+          "id": "good",
+          "title": {
+            "en": "Good"
+          }
+        },
+        {
+          "id": "acceptable",
+          "title": {
+            "en": "Acceptable"
+          }
+        },
+        {
+          "id": "moderate",
+          "title": {
+            "en": "Moderate"
+          }
+        },
+        {
+          "id": "poor",
+          "title": {
+            "en": "Poor"
+          }
+        },
+        {
+          "id": "insufficient",
+          "title": {
+            "en": "Insufficient"
+          }
+        },
+        {
+          "id": "critical",
+          "title": {
+            "en": "Critical"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/co2_level.svg"
+    },
     "effect_selector": {
       "type": "enum",
       "title": {

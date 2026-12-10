@@ -122,6 +122,16 @@ class BleBoxApp extends Homey.App {
 		this.homey.flow.getConditionCard('open_status_is')
 			.registerRunListener(async ( args, state ) => args.device.getCapabilityValue('open_status') === args.open_status);
 
+		// co2Sensor co2_level cards (drivers/co2sensor/driver.flow.compose.json).
+		// Homey fires co2_level_changed itself on setCapabilityValue.
+		this.homey.flow.getDeviceTriggerCard('co2_level_changed')
+			.registerRunListener(async ( args, state ) => args.co2_level === 'any'
+				|| args.device.getCapabilityValue('co2_level') === args.co2_level);
+		this.homey.flow.getConditionCard('co2_level_is')
+			.registerRunListener(async ( args, state ) => args.device.getCapabilityValue('co2_level') === args.co2_level);
+		this.homey.flow.getConditionCard('co2_level_at_least')
+			.registerRunListener(async ( args, state ) => args.device.isCo2LevelAtLeast(args.co2_level));
+
 		this.log('BleBox App is running...');
 	}
 
