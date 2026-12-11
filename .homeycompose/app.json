@@ -79,6 +79,11 @@
       "path": "/switchBoxDC",
       "public": true
     },
+    "switchBoxDDCDIN": {
+      "method": "GET",
+      "path": "/switchBoxDDCDIN",
+      "public": true
+    },
     "switchBoxDDIN": {
       "method": "GET",
       "path": "/switchBoxDDIN",

@@ -136,6 +136,10 @@ module.exports = {
       return handleSwitchBoxWebhook(homey, query, 'switchboxdc');
     },
 
+    async switchBoxDDCDIN({ homey, query }) {
+      return handleSwitchBoxWebhook(homey, query, 'switchboxddcdin');
+    },
+
     async switchBoxDDIN({ homey, query }) {
       return handleSwitchBoxWebhook(homey, query, 'switchboxddin');
     },

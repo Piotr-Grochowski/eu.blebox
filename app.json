@@ -80,6 +80,11 @@
       "path": "/switchBoxDC",
       "public": true
     },
+    "switchBoxDDCDIN": {
+      "method": "GET",
+      "path": "/switchBoxDDCDIN",
+      "public": true
+    },
     "switchBoxDDIN": {
       "method": "GET",
       "path": "/switchBoxDDIN",
@@ -572,7 +577,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
+            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddcdin|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
           }
         ]
       },
@@ -585,7 +590,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
+            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddcdin|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
           }
         ]
       },
@@ -598,7 +603,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
+            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddcdin|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
           }
         ]
       },
@@ -611,7 +616,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
+            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddcdin|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
           }
         ]
       },
@@ -624,7 +629,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
+            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddcdin|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
           }
         ]
       },
@@ -637,7 +642,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=switchboxd|switchboxddin|switchboxtpro"
+            "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
           }
         ]
       },
@@ -650,7 +655,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=switchboxd|switchboxddin|switchboxtpro"
+            "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
           }
         ]
       },
@@ -663,7 +668,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=switchboxd|switchboxddin|switchboxtpro"
+            "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
           }
         ]
       },
@@ -676,7 +681,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=switchboxd|switchboxddin|switchboxtpro"
+            "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
           }
         ]
       },
@@ -689,7 +694,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=switchboxd|switchboxddin|switchboxtpro"
+            "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
           }
         ]
       },
@@ -1264,6 +1269,58 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=switchboxd"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_true",
+        "title": {
+          "en": "Relay 1 turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_false",
+        "title": {
+          "en": "Relay 1 turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_true",
+        "title": {
+          "en": "Relay 2 turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_false",
+        "title": {
+          "en": "Relay 2 turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
           }
         ]
       },
@@ -1861,6 +1918,32 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=switchboxd"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_turnedonoff",
+        "title": {
+          "en": "Is relay 1 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_turnedonoff",
+        "title": {
+          "en": "Is relay 2 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
           }
         ]
       },
@@ -2525,6 +2608,84 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=switchboxd"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_on",
+        "title": {
+          "en": "Turn relay 1 on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_off",
+        "title": {
+          "en": "Turn relay 1 off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_on",
+        "title": {
+          "en": "Turn relay 2 on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_off",
+        "title": {
+          "en": "Turn relay 2 off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_toggle",
+        "title": {
+          "en": "Toggle relay 1 on or off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_toggle",
+        "title": {
+          "en": "Toggle relay 2 on or off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
           }
         ]
       },
@@ -8414,6 +8575,153 @@
         }
       ],
       "id": "switchboxdc",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "switchBoxD DC DIN"
+      },
+      "class": "socket",
+      "capabilities": [
+        "onoff.relaydcdin1",
+        "onoff.relaydcdin2"
+      ],
+      "capabilitiesOptions": {
+        "onoff.relaydcdin1": {
+          "title": {
+            "en": "Relay 1",
+            "nl": "Relay 1"
+          }
+        },
+        "onoff.relaydcdin2": {
+          "title": {
+            "en": "Relay 2",
+            "nl": "Relay 2"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/switchboxddcdin/assets/images/small.png",
+        "large": "/drivers/switchboxddcdin/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "switchboxddcdin",
       "settings": [
         {
           "type": "group",

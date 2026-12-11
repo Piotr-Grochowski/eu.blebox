@@ -7,7 +7,7 @@
     {
       "name": "device",
       "type": "device",
-      "filter": "driver_id=switchboxd|switchboxddin|switchboxtpro"
+      "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
     }
   ]
 }
