@@ -337,5 +337,8 @@
   },
   "4.3.0": {
     "en": "co2Sensor, tankSensorPRO and energyMeterDIN support added"
+  },
+  "4.4.0": {
+    "en": "switchBoxD DC DIN support added"
   }
 }
