@@ -331,5 +331,11 @@
   },
   "4.1.10": {
     "en": "dacbox flowcards added"
+  },
+  "4.2.0": {
+    "en": "inputSersorD, inputSensorQ, openSensor support added."
+  },
+  "4.3.0": {
+    "en": "co2Sensor, tankSensorPRO and energyMeterDIN support added"
   }
 }
